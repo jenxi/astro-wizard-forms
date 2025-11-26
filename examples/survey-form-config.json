@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "title": "Customer Satisfaction Survey",
+    "submitButtonText": "Submit Survey"
+  },
+  "styles": {
+    "background": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    "optionBackground": "#1E1B4B",
+    "optionBackgroundSelected": "#312E81",
+    "optionBackgroundHover": "#ffffff",
+    "textColor": "#ffffff",
+    "textColorHover": "#1E1B4B",
+    "borderColor": "rgba(255, 255, 255, 0.2)",
+    "fontFamily": "inherit"
+  },
+  "profileSelection": {
+    "label": "Which best describes you?",
+    "field": "customerType",
+    "required": true,
+    "options": [
+      {
+        "value": "new",
+        "label": "New Customer",
+        "description": "First time using our service"
+      },
+      {
+        "value": "returning",
+        "label": "Returning Customer",
+        "description": "Used our service before"
+      },
+      {
+        "value": "churned",
+        "label": "Former Customer",
+        "description": "No longer using our service"
+      }
+    ]
+  },
+  "branches": {
+    "new": [
+      {
+        "field": "howDidYouHear",
+        "label": "How did you hear about us?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "Search Engine",
+          "Social Media",
+          "Friend/Colleague",
+          "Advertisement",
+          "Blog/Article",
+          "Other"
+        ]
+      },
+      {
+        "field": "satisfaction",
+        "label": "How satisfied are you with your first experience?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "⭐⭐⭐⭐⭐ Very Satisfied",
+          "⭐⭐⭐⭐ Satisfied",
+          "⭐⭐⭐ Neutral",
+          "⭐⭐ Dissatisfied",
+          "⭐ Very Dissatisfied"
+        ]
+      },
+      {
+        "field": "wouldRecommend",
+        "label": "Would you recommend us to others?",
+        "type": "yes-no",
+        "required": true
+      },
+      {
+        "field": "feedback",
+        "label": "Any additional feedback?",
+        "type": "multi-line-text",
+        "required": false,
+        "placeholder": "Share your thoughts..."
+      },
+      {
+        "field": "email",
+        "label": "Email (optional - for follow-up)",
+        "type": "email",
+        "required": false
+      }
+    ],
+    "returning": [
+      {
+        "field": "frequency",
+        "label": "How often do you use our service?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "Daily",
+          "Weekly",
+          "Monthly",
+          "Quarterly",
+          "Rarely"
+        ]
+      },
+      {
+        "field": "improvements",
+        "label": "What would you like us to improve?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "User Interface",
+          "Performance/Speed",
+          "Features",
+          "Customer Support",
+          "Pricing",
+          "Documentation"
+        ]
+      },
+      {
+        "field": "nps",
+        "label": "On a scale of 0-10, how likely are you to recommend us?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "10 - Extremely Likely",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "0 - Not Likely at All"
+        ]
+      },
+      {
+        "field": "comments",
+        "label": "Any comments or suggestions?",
+        "type": "multi-line-text",
+        "required": false,
+        "placeholder": "We value your feedback..."
+      },
+      {
+        "field": "email",
+        "label": "Your email",
+        "type": "email",
+        "required": true
+      }
+    ],
+    "churned": [
+      {
+        "field": "reasonForLeaving",
+        "label": "Why did you stop using our service?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "Too Expensive",
+          "Missing Features",
+          "Found Better Alternative",
+          "Poor Customer Support",
+          "Technical Issues",
+          "No Longer Needed",
+          "Other"
+        ]
+      },
+      {
+        "field": "wouldReturn",
+        "label": "Would you consider coming back if we addressed your concerns?",
+        "type": "yes-no",
+        "required": true
+      },
+      {
+        "field": "details",
+        "label": "Please tell us more about your experience",
+        "type": "multi-line-text",
+        "required": false,
+        "placeholder": "Your feedback helps us improve..."
+      },
+      {
+        "field": "email",
+        "label": "Email (for potential follow-up)",
+        "type": "email",
+        "required": false
+      }
+    ]
+  }
+}

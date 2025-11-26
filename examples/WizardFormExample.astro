@@ -1,0 +1,236 @@
+---
+/**
+ * Example Astro page showing how to use astro-wizard-forms
+ *
+ * This template shows:
+ * - How to structure the HTML
+ * - How to initialize the form
+ * - How to handle form submission
+ * - How to style the form
+ */
+
+import formConfig from './basic-form-config.json';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{formConfig.metadata.title}</title>
+
+  <!-- Optional: Add Turnstile for CAPTCHA -->
+  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
+
+  <style>
+    /* Basic styling - customize as needed */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(45deg, #312E81, #1E1B4B);
+      min-height: 100vh;
+    }
+
+    /* Profile option styling */
+    .profile-option {
+      background: linear-gradient(45deg, #60A5FA, #8B5CF6);
+      padding: 2px;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .profile-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .profile-option-inner {
+      background: #1E1B4B;
+      border-radius: calc(0.5rem - 2px);
+      padding: 1.5rem;
+      color: white;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .profile-option.selected .profile-option-inner {
+      background: #312E81;
+    }
+
+    /* Wizard navigation buttons */
+    .wizard-nav-wrapper {
+      background: linear-gradient(45deg, #60A5FA, #8B5CF6);
+      padding: 2px;
+      border-radius: 0.5rem;
+    }
+
+    .wizard-nav-button {
+      background: #1E1B4B;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      padding: 1rem 2rem;
+      border-radius: calc(0.5rem - 2px);
+      transition: all 0.2s;
+    }
+
+    .wizard-nav-wrapper:hover .wizard-nav-button {
+      background: linear-gradient(45deg, #60A5FA, #8B5CF6);
+    }
+
+    /* Utility classes */
+    .hidden { display: none; }
+    .text-center { text-align: center; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .min-h-screen { min-height: 100vh; }
+    .max-w-2xl { max-width: 42rem; }
+    .w-full { width: 100%; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+    .gap-4 { gap: 1rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <section id="wizard-form" class="min-h-screen flex items-center justify-center px-4 py-16">
+    <div class="max-w-2xl w-full">
+      <div id="form-container">
+
+        <!-- Step 1: Profile Selection -->
+        <div id="profile-selection" class="space-y-4">
+          <h2 class="text-3xl font-semibold text-white mb-6 text-center">
+            {formConfig.profileSelection.label}
+          </h2>
+
+          <div class="flex flex-col gap-4">
+            {formConfig.profileSelection.options.map((option, index) => {
+              const keyLabel = String.fromCharCode(65 + index); // A, B, C
+              return (
+                <label class="profile-option cursor-pointer">
+                  <input
+                    type="radio"
+                    name="profileType"
+                    value={option.value}
+                    class="sr-only"
+                  />
+                  <div class="profile-option-inner">
+                    <span class="hidden md:inline text-xs opacity-80">
+                      <kbd class="px-2 py-1 bg-black border border-white/30 rounded text-white">{keyLabel}</kbd>
+                    </span>
+                    <div class="flex-1">
+                      <span class="font-semibold text-xl block mb-1">{option.label}</span>
+                      <span class="text-sm text-gray-300">{option.description}</span>
+                    </div>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+
+          <p id="profile-error" class="mt-2 text-sm text-red-400 hidden text-center">
+            Please select an option
+          </p>
+        </div>
+
+        <!-- Step 2: Dynamic Form (rendered by JavaScript) -->
+        <div id="branch-form" class="hidden" style="min-height: 60vh;">
+          <!-- Forms will be rendered here dynamically -->
+        </div>
+      </div>
+
+      <!-- Confirmation (initially hidden) -->
+      <div id="confirmation" class="hidden"></div>
+    </div>
+  </section>
+
+  <script>
+    import { initWizardForm } from 'astro-wizard-forms';
+    import formConfig from './basic-form-config.json';
+
+    /**
+     * Handle form submission
+     * Replace this with your actual API endpoint
+     */
+    async function handleSubmit(formData: any, captchaToken?: string | null) {
+      try {
+        // Example: Submit to your API
+        const response = await fetch('/api/submit-form', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...formData,
+            captchaToken: captchaToken
+          }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          return {
+            success: false,
+            error: result.error || 'Submission failed. Please try again.'
+          };
+        }
+
+        return { success: true };
+
+      } catch (error) {
+        console.error('Form submission error:', error);
+        return {
+          success: false,
+          error: 'Network error. Please check your connection and try again.'
+        };
+      }
+    }
+
+    /**
+     * Initialize the wizard form
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      initWizardForm({
+        config: formConfig,
+        onSubmit: handleSubmit,
+
+        // Optional: Enable CAPTCHA
+        enableCaptcha: false,
+        // captchaProvider: 'turnstile',
+        // captchaSiteKey: 'your-site-key-here',
+
+        // Optional: Add country flags
+        countryFlags: {
+          'United States': '🇺🇸',
+          'Canada': '🇨🇦',
+          'United Kingdom': '🇬🇧',
+          'Australia': '🇦🇺',
+          // Add more as needed
+        }
+      });
+    });
+  </script>
+</body>
+</html>

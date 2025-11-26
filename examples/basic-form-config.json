@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "title": "Contact Form",
+    "submitButtonText": "Submit"
+  },
+  "styles": {
+    "background": "linear-gradient(45deg, #312E81, #1E1B4B)",
+    "optionBackground": "#1E1B4B",
+    "optionBackgroundSelected": "#312E81",
+    "optionBackgroundHover": "#ffffff",
+    "textColor": "#ffffff",
+    "textColorHover": "#1E1B4B",
+    "borderColor": "rgba(255, 255, 255, 0.2)",
+    "fontFamily": "inherit"
+  },
+  "profileSelection": {
+    "label": "How can we help you?",
+    "field": "profileType",
+    "required": true,
+    "options": [
+      {
+        "value": "support",
+        "label": "Technical Support",
+        "description": "Get help with your account"
+      },
+      {
+        "value": "sales",
+        "label": "Sales Inquiry",
+        "description": "Learn about our products"
+      },
+      {
+        "value": "feedback",
+        "label": "Feedback",
+        "description": "Share your thoughts"
+      }
+    ]
+  },
+  "branches": {
+    "support": [
+      {
+        "field": "issueType",
+        "label": "What type of issue are you experiencing?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "Login Problem",
+          "Billing Question",
+          "Technical Bug",
+          "Feature Request",
+          "Other"
+        ]
+      },
+      {
+        "field": "urgency",
+        "label": "How urgent is this issue?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "Critical - System Down",
+          "High - Major Impact",
+          "Medium - Some Impact",
+          "Low - Minor Issue"
+        ]
+      },
+      {
+        "field": "description",
+        "label": "Please describe your issue",
+        "type": "multi-line-text",
+        "required": true,
+        "placeholder": "Provide as much detail as possible..."
+      },
+      {
+        "field": "name",
+        "label": "What's your name?",
+        "type": "name",
+        "required": true
+      },
+      {
+        "field": "email",
+        "label": "What's your email?",
+        "type": "email",
+        "required": true,
+        "placeholder": "you@example.com"
+      }
+    ],
+    "sales": [
+      {
+        "field": "companySize",
+        "label": "What's your company size?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "1-10 employees",
+          "11-50 employees",
+          "51-200 employees",
+          "201-1000 employees",
+          "1000+ employees"
+        ]
+      },
+      {
+        "field": "interests",
+        "label": "What are you interested in?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "Product Demo",
+          "Pricing Information",
+          "Enterprise Plan",
+          "Integration Options",
+          "Custom Solution"
+        ]
+      },
+      {
+        "field": "hasCurrentSolution",
+        "label": "Are you currently using a similar solution?",
+        "type": "yes-no",
+        "required": true
+      },
+      {
+        "field": "name",
+        "label": "What's your name?",
+        "type": "name",
+        "required": true
+      },
+      {
+        "field": "email",
+        "label": "What's your work email?",
+        "type": "email",
+        "required": true
+      },
+      {
+        "field": "phone",
+        "label": "What's your phone number?",
+        "type": "phone",
+        "required": false,
+        "placeholder": "+1 234 567 8900"
+      }
+    ],
+    "feedback": [
+      {
+        "field": "rating",
+        "label": "How would you rate your experience?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "⭐⭐⭐⭐⭐ Excellent",
+          "⭐⭐⭐⭐ Good",
+          "⭐⭐⭐ Average",
+          "⭐⭐ Poor",
+          "⭐ Very Poor"
+        ]
+      },
+      {
+        "field": "feedback",
+        "label": "What would you like to share?",
+        "type": "multi-line-text",
+        "required": true,
+        "placeholder": "Tell us what you think..."
+      },
+      {
+        "field": "email",
+        "label": "Email (optional)",
+        "type": "email",
+        "required": false,
+        "placeholder": "your@email.com"
+      }
+    ]
+  }
+}

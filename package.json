@@ -1,0 +1,43 @@
+{
+  "name": "astro-wizard-forms",
+  "version": "1.0.0",
+  "description": "A fully configurable, JSON-driven wizard form system for Astro with 10+ field types and comprehensive validation",
+  "type": "module",
+  "author": "Your Name",
+  "license": "MIT",
+  "keywords": [
+    "astro",
+    "astro-component",
+    "form",
+    "wizard",
+    "multi-step",
+    "validation",
+    "json-config"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./components": "./src/components/WizardForm.astro",
+    "./types": "./src/scripts/form-types.ts",
+    "./validation": "./src/scripts/form-validation.ts",
+    "./styles": "./src/styles/wizard-form.css"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "astro": "^5.16.0",
+    "typescript": "^5.7.2"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "check": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/astro-wizard-forms"
+  }
+}

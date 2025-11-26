@@ -1,0 +1,254 @@
+{
+  "metadata": {
+    "title": "Job Application",
+    "submitButtonText": "Submit Application"
+  },
+  "styles": {
+    "background": "linear-gradient(to right, #0f2027, #203a43, #2c5364)",
+    "optionBackground": "#1E1B4B",
+    "optionBackgroundSelected": "#312E81",
+    "optionBackgroundHover": "#ffffff",
+    "textColor": "#ffffff",
+    "textColorHover": "#1E1B4B",
+    "borderColor": "rgba(255, 255, 255, 0.2)",
+    "fontFamily": "inherit"
+  },
+  "profileSelection": {
+    "label": "Which position are you applying for?",
+    "field": "position",
+    "required": true,
+    "options": [
+      {
+        "value": "engineer",
+        "label": "Software Engineer",
+        "description": "Full-stack development"
+      },
+      {
+        "value": "designer",
+        "label": "Product Designer",
+        "description": "UI/UX design"
+      },
+      {
+        "value": "marketing",
+        "label": "Marketing Manager",
+        "description": "Growth and marketing"
+      }
+    ]
+  },
+  "branches": {
+    "engineer": [
+      {
+        "field": "experience",
+        "label": "How many years of experience do you have?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "0-2 years",
+          "3-5 years",
+          "6-10 years",
+          "10+ years"
+        ]
+      },
+      {
+        "field": "techStack",
+        "label": "Which technologies are you proficient in?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "JavaScript/TypeScript",
+          "React/Vue/Angular",
+          "Node.js",
+          "Python",
+          "Go",
+          "Docker/Kubernetes",
+          "AWS/Azure/GCP",
+          "Other"
+        ]
+      },
+      {
+        "field": "hasPortfolio",
+        "label": "Do you have a portfolio or GitHub profile?",
+        "type": "yes-no",
+        "required": true
+      },
+      {
+        "field": "portfolioUrl",
+        "label": "Portfolio/GitHub URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://github.com/yourprofile"
+      },
+      {
+        "field": "name",
+        "label": "Your full name",
+        "type": "name",
+        "required": true
+      },
+      {
+        "field": "email",
+        "label": "Your email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "field": "phone",
+        "label": "Phone number",
+        "type": "phone",
+        "required": true
+      },
+      {
+        "field": "coverLetter",
+        "label": "Why do you want to work with us?",
+        "type": "multi-line-text",
+        "required": true,
+        "placeholder": "Tell us about your motivation and what you can bring to the team..."
+      }
+    ],
+    "designer": [
+      {
+        "field": "experience",
+        "label": "Years of design experience?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "0-2 years",
+          "3-5 years",
+          "6-10 years",
+          "10+ years"
+        ]
+      },
+      {
+        "field": "tools",
+        "label": "Which design tools do you use?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "Figma",
+          "Sketch",
+          "Adobe XD",
+          "Adobe Photoshop",
+          "Adobe Illustrator",
+          "Framer",
+          "Other"
+        ]
+      },
+      {
+        "field": "specialization",
+        "label": "What's your primary specialization?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "UI Design",
+          "UX Research",
+          "Interaction Design",
+          "Visual Design",
+          "Product Design",
+          "Design Systems"
+        ]
+      },
+      {
+        "field": "portfolioUrl",
+        "label": "Portfolio URL (required)",
+        "type": "url",
+        "required": true,
+        "placeholder": "https://your-portfolio.com"
+      },
+      {
+        "field": "name",
+        "label": "Your full name",
+        "type": "name",
+        "required": true
+      },
+      {
+        "field": "email",
+        "label": "Your email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "field": "phone",
+        "label": "Phone number",
+        "type": "phone",
+        "required": false
+      },
+      {
+        "field": "designPhilosophy",
+        "label": "Tell us about your design philosophy",
+        "type": "multi-line-text",
+        "required": true,
+        "placeholder": "What drives your design decisions? What's your process?"
+      }
+    ],
+    "marketing": [
+      {
+        "field": "experience",
+        "label": "Years of marketing experience?",
+        "type": "single-select",
+        "required": true,
+        "options": [
+          "0-2 years",
+          "3-5 years",
+          "6-10 years",
+          "10+ years"
+        ]
+      },
+      {
+        "field": "expertise",
+        "label": "What are your areas of expertise?",
+        "type": "multi-select",
+        "required": true,
+        "options": [
+          "Content Marketing",
+          "SEO/SEM",
+          "Social Media",
+          "Email Marketing",
+          "Paid Advertising",
+          "Analytics",
+          "Growth Hacking",
+          "Brand Strategy"
+        ]
+      },
+      {
+        "field": "campaignExperience",
+        "label": "Have you managed 6-figure+ marketing campaigns?",
+        "type": "yes-no",
+        "required": true
+      },
+      {
+        "field": "teamSize",
+        "label": "What size teams have you managed?",
+        "type": "number",
+        "required": false,
+        "min": 0,
+        "max": 100,
+        "placeholder": "Number of team members"
+      },
+      {
+        "field": "name",
+        "label": "Your full name",
+        "type": "name",
+        "required": true
+      },
+      {
+        "field": "email",
+        "label": "Your email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "field": "linkedin",
+        "label": "LinkedIn profile",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://linkedin.com/in/yourprofile"
+      },
+      {
+        "field": "achievements",
+        "label": "Tell us about your biggest marketing achievement",
+        "type": "multi-line-text",
+        "required": true,
+        "placeholder": "Describe a campaign or initiative you're proud of..."
+      }
+    ]
+  }
+}
