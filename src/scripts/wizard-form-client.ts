@@ -244,12 +244,14 @@ export async function initWizardForm(options: WizardFormOptions) {
 					</div>
 				` : '<div class="flex-1"></div>'}
 				${!isLastStep ? `
-					<div class="wizard-nav-wrapper flex-1">
-						<button type="button" data-next class="wizard-nav-button inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-semibold rounded-lg text-white w-full">
-							<span>Next</span>
-							<span class="hidden md:inline text-xs opacity-70"><kbd class="px-1.5 py-0.5 bg-black border border-white/30 rounded text-white">↵</kbd></span>
-						</button>
-					</div>
+					${isFieldFilled(step) ? `
+						<div class="wizard-nav-wrapper flex-1">
+							<button type="button" data-next class="wizard-nav-button inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-semibold rounded-lg text-white w-full">
+								<span>Next</span>
+								<span class="hidden md:inline text-xs opacity-70"><kbd class="px-1.5 py-0.5 bg-black border border-white/30 rounded text-white">↵</kbd></span>
+							</button>
+						</div>
+					` : '<div class="flex-1"></div>'}
 				` : `
 					<div class="wizard-nav-wrapper flex-1 ${isSubmitting ? 'opacity-60 cursor-not-allowed' : ''}">
 						<button type="button" data-submit class="wizard-nav-button inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 md:py-4 text-base md:text-lg font-semibold rounded-lg text-white w-full" ${isSubmitting ? 'disabled' : ''}>
@@ -580,22 +582,39 @@ export async function initWizardForm(options: WizardFormOptions) {
 				 (target as HTMLInputElement).type === 'url' ||
 				 (target as HTMLInputElement).type === 'number');
 			const isTextArea = target.tagName === 'TEXTAREA';
+			const isInTextField = isTextInput || isTextArea;
 
-			if (isTextInput || isTextArea) {
-				if (e.key === 'Tab') return;
+			// If in text field, only handle specific navigation keys
+			if (isInTextField) {
+				// Allow Tab for navigation
+				if (e.key === 'Tab') {
+					return; // Let browser handle Tab navigation
+				}
 
-				// Allow navigation keys to work in text fields
-				if (e.key === 'Enter' || e.key === 'Escape' ||
-				    e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
-				    e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-					// Let these continue to the navigation handlers below
-				} else {
-					// Block letter shortcuts to prevent interference with typing
+				// Allow Ctrl/Cmd+Enter to submit/advance
+				if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+					e.preventDefault();
+					const isLastStep = currentStep === getCurrentSteps().length - 1;
+					if (isFieldFilled(step) && !isLastStep) {
+						nextStep();
+					} else if (isLastStep && isFieldFilled(step)) {
+						handleSubmit();
+					}
 					return;
 				}
+
+				// Block arrow keys, Escape, and Enter from triggering form navigation
+				if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+					e.key === 'ArrowUp' || e.key === 'ArrowDown' ||
+					e.key === 'Escape' || e.key === 'Enter') {
+					return; // Let browser handle these normally (cursor movement, etc.)
+				}
+
+				// Allow all other keys (letters, numbers, etc.) for normal typing
+				return;
 			}
 
-			// Letter shortcuts for single-select, multi-select
+			// Letter shortcuts for single-select, multi-select (only when not in text field)
 			if ((step.type === 'single-select' || step.type === 'multi-select') && step.options &&
 				e.key.length === 1 && /^[a-zA-Z]$/.test(e.key)) {
 				const keyIndex = e.key.toUpperCase().charCodeAt(0) - 65;
@@ -615,7 +634,7 @@ export async function initWizardForm(options: WizardFormOptions) {
 				return;
 			}
 
-			// Y/N shortcuts for yes-no fields
+			// Y/N shortcuts for yes-no fields (only when not in text field)
 			if (step.type === 'yes-no') {
 				if (e.key.toLowerCase() === 'y') {
 					e.preventDefault();
@@ -769,8 +788,14 @@ export async function initWizardForm(options: WizardFormOptions) {
 				}
 				updateField(field, value);
 
-				// Re-render for radio/checkbox to update visual state
+				// Re-render for radio/checkbox to update visual state and show/hide Next button
 				if (target.tagName === 'INPUT' && ((target as HTMLInputElement).type === 'radio' || (target as HTMLInputElement).type === 'checkbox')) {
+					renderStep();
+					return;
+				}
+
+				// Re-render for select to show/hide Next button
+				if (target.tagName === 'SELECT') {
 					renderStep();
 					return;
 				}
@@ -778,14 +803,22 @@ export async function initWizardForm(options: WizardFormOptions) {
 		}
 	});
 
-	// Input event for text fields (real-time updates)
+	// Handle input events for text fields to show/hide Next button as user types
 	branchForm.addEventListener('input', (e) => {
 		const target = e.target as HTMLElement;
 		if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
+			const input = target as HTMLInputElement | HTMLTextAreaElement;
 			const field = target.getAttribute('data-field') || target.getAttribute('name');
 			if (field && field !== 'profileType') {
-				const value = (target as HTMLInputElement | HTMLTextAreaElement).value;
-				updateField(field, value);
+				// Only handle text inputs (not radio/checkbox which use 'change' event)
+				const isTextInput = !input.type || input.type === 'text' || input.type === 'email' ||
+					input.type === 'tel' || input.type === 'url' || input.type === 'number';
+				if (isTextInput || target.tagName === 'TEXTAREA') {
+					const value = input.value;
+					updateField(field, value);
+					// Re-render to show/hide Next button based on whether field is filled
+					renderStep();
+				}
 			}
 		}
 	});
