@@ -33,5 +33,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Auto-focus on fields
 - Smart keyboard shortcut blocking in text fields
 
-[Unreleased]: https://github.com/yourusername/astro-wizard-forms/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/yourusername/astro-wizard-forms/releases/tag/v1.0.0
+[Unreleased]: https://github.com/jenxi/astro-wizard-forms/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/jenxi/astro-wizard-forms/releases/tag/v1.0.0
