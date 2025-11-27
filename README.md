@@ -384,5 +384,5 @@ Contributions welcome! Please open an issue or PR.
 
 ## Support
 
-- GitHub Issues: [github.com/yourusername/astro-wizard-forms/issues](https://github.com)
-- Documentation: [github.com/yourusername/astro-wizard-forms](https://github.com)
+- GitHub Issues: [github.com/jenxi/astro-wizard-forms/issues](https://github.com)
+- Documentation: [github.com/jenxi/astro-wizard-forms](https://github.com)
